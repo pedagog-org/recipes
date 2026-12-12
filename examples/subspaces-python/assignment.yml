@@ -1,0 +1,22 @@
+# Systems and subspaces: a linear algebra assignment whose tests use nested
+# rubric parts (pedagog-pytest 3). Students upload linalg.py.
+#   1  det()            one flat item
+#   2  cramer()         a rubric reused for 2×2 and 3×3 systems (`worth=` doubles it)
+#   3  subspaces        parts five levels deep, one rubric graded on four matrices:
+#                       as written, at half weight, held back until results are
+#                       released (it stays out of students' totals until then), and
+#                       as extra credit
+# The solution scores 34 of 32 (2 points are extra credit).
+id: subspaces-python
+name: "Systems and subspaces (Python, nested parts)"
+environment:
+  os: ubuntu-22
+  platform:
+    kind: upload
+  toolchains:
+    - python:3.12
+testing:
+  framework: pytest:3
+submission:
+  include: ["*.py"]
+  required: [linalg.py]
