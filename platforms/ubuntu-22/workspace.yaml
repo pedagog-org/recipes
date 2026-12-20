@@ -28,10 +28,28 @@ hooks:
         type: str
         default: "."
         info: "folder submitted from the session, relative to /home/student/workspace"
+      # Runtime params: not baked in. Each session's pod passes them as
+      # PEDAGOG_PARAM_<NAME>, which /usr/local/bin/pedagog-start reads.
+      file_uploads:
+        type: bool
+        default: false
+        runtime: true
+        label: Uploads
+        group: File transfer
+        info: "whether students may upload files from their computer into the workspace"
+      file_downloads:
+        type: bool
+        default: false
+        runtime: true
+        label: Downloads
+        group: File transfer
+        info: "whether students may download files from the workspace to their computer"
       terminal:
         type: bool
         default: true
-        info: "whether to enable terminal access for students"
+        runtime: true
+        label: Terminal
+        info: "whether students get a shell in the terminal"
       ai:
         type: bool
         default: false
@@ -114,20 +132,55 @@ hooks:
             }}
             SETTINGS
             chown -R student:student /home/student/.local
-      - name: Configure terminal access
+      # The runtime params take effect at each session's start: pedagog-start
+      # won't start code-server without a true or false for each, and
+      # pedagog-shell (the student's shell) runs bash only while the terminal
+      # is on. Both are root-owned.
+      - name: Write the start-up script
         run:
           - |
-            if [ "{terminal}" = "false" ]; then
-              usermod -s /usr/sbin/nologin student
+            cat > /usr/local/bin/pedagog-start << 'START'
+            #!/bin/sh
+            # Starts code-server (its arguments follow) with the session's
+            # runtime params: PEDAGOG_PARAM_FILE_UPLOADS, _FILE_DOWNLOADS and
+            # _TERMINAL, each true or false.
+            set -eu
+            check() {{
+              case "$2" in
+                true|false) ;;
+                *) echo "pedagog-start: $1 is '$2'; expected true or false" >&2; exit 64 ;;
+              esac
+            }}
+            uploads="${PEDAGOG_PARAM_FILE_UPLOADS-}"
+            downloads="${PEDAGOG_PARAM_FILE_DOWNLOADS-}"
+            terminal="${PEDAGOG_PARAM_TERMINAL-}"
+            check PEDAGOG_PARAM_FILE_UPLOADS "$uploads"
+            check PEDAGOG_PARAM_FILE_DOWNLOADS "$downloads"
+            check PEDAGOG_PARAM_TERMINAL "$terminal"
+            [ "$uploads" = true ] || set -- --disable-file-uploads "$@"
+            [ "$downloads" = true ] || set -- --disable-file-downloads "$@"
+            # The terminal's shell, which checks PEDAGOG_PARAM_TERMINAL itself.
+            export SHELL=/usr/local/bin/pedagog-shell
+            exec code-server "$@"
+            START
+            cat > /usr/local/bin/pedagog-shell << 'SHELL'
+            #!/bin/sh
+            # The student's shell: bash, unless the session turned the terminal off.
+            if [ "${PEDAGOG_PARAM_TERMINAL-}" != true ]; then
+              echo "The terminal is turned off for this assignment." >&2
+              exit 1
             fi
+            exec /bin/bash "$@"
+            SHELL
+            chmod 755 /usr/local/bin/pedagog-start /usr/local/bin/pedagog-shell
+            echo /usr/local/bin/pedagog-shell >> /etc/shells
+            usermod -s /usr/local/bin/pedagog-shell student
   entrypoint:
-    - /usr/bin/code-server
+    - /usr/local/bin/pedagog-start
     - --bind-addr
     - "0.0.0.0:{port}"
     - --auth
     - none
-    - --disable-file-downloads
-    - --disable-file-uploads
     - --disable-update-check
     - --disable-workspace-trust
     - --extensions-dir
