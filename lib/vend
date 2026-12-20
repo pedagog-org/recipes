@@ -1,5 +1,11 @@
 #!/bin/sh
 # Returns the path to a vendored ingredient by filename.
 # Reads PEDAGOG_TYPE and PEDAGOG_ID from the environment, which hammer sets
-# via ENV instructions before each recipe section's steps.
-echo "/pedagog/ingredients/${PEDAGOG_TYPE}/${PEDAGOG_ID}/$1"
+# via ENV instructions before each recipe section's steps. An ingredient with
+# one file per target is in the folder of PEDAGOG_TARGET (e.g. linux-x64).
+dir="/pedagog/ingredients/${PEDAGOG_TYPE}/${PEDAGOG_ID}"
+if [ -n "${PEDAGOG_TARGET:-}" ] && [ -e "$dir/$PEDAGOG_TARGET/$1" ]; then
+  echo "$dir/$PEDAGOG_TARGET/$1"
+else
+  echo "$dir/$1"
+fi
