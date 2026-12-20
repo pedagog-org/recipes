@@ -14,7 +14,7 @@ ingredients:
     sha256: b82367ecf5dc0a922f75c428b915a575ec07e7c3c4829470b57cb235acd3b8be
     github:
       repo: pedagog-org/python-pytest
-      asset: "pedagog-pytest-*-bundle.tar.gz"
+      asset: pedagog-pytest-3.1.0-bundle.tar.gz
       tag: v3.1.0
 steps:
   - name: Install pedagog-pytest 3
