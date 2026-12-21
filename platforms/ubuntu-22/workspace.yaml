@@ -1,5 +1,7 @@
 platform: workspace
 os: ubuntu-22
+# The VS Code inside code-server 4.127.0-pedagog.1, for registries' {platform.vscode}.
+provides: { vscode: "1.127.0" }
 
 ingredients:
   - output: code-server.deb
