@@ -1,0 +1,90 @@
+{
+ "name": "sum",
+ "visible": true,
+ "source": "# Add up the six numbers stored at addresses 10 to 15, print the total\n# and store it at address 20.\n.data 10: 4, 8, 15, 16, 23, 42\n\n        li   r1, 10         # address of the next number\n        li   r2, 16         # one past the last address\n        li   r3, 0          # running total\nloop:   lw   r4, 0(r1)\n        add  r3, r3, r4\n        addi r1, r1, 1\n        blt  r1, r2, loop\n        sw   r3, 4(r2)      # address 16 + 4 = 20\n        out  r3\n        halt\n",
+ "max_steps": 1000,
+ "code": [
+  ["li", 1, 10],
+  ["li", 2, 16],
+  ["li", 3, 0],
+  ["lw", 4, 1, 0],
+  ["add", 3, 3, 4],
+  ["addi", 1, 1, 1],
+  ["blt", 1, 2, 3],
+  ["sw", 3, 2, 4],
+  ["out", 3],
+  ["halt"]
+ ],
+ "data": [
+  [10, 4],
+  [11, 8],
+  [12, 15],
+  [13, 16],
+  [14, 23],
+  [15, 42]
+ ],
+ "words": [301989898, 335544336, 369098752, 2554331136, 652214272, 2185232385, 3531603971, 2793406468, 4127195136, 0],
+ "final": {
+  "status": "halted",
+  "error": null,
+  "pc": 9,
+  "steps": 30,
+  "regs": [0, 16, 16, 108, 42, 0, 0, 0],
+  "mem": [
+   [10, 4],
+   [11, 8],
+   [12, 15],
+   [13, 16],
+   [14, 23],
+   [15, 42],
+   [20, 108]
+  ],
+  "output": [108]
+ },
+ "trace": [
+  "0: li r1, 10 | r1=10",
+  "1: li r2, 16 | r2=16",
+  "2: li r3, 0 | r3=0",
+  "3: lw r4, 0(r1) | r4=4",
+  "4: add r3, r3, r4 | r3=4",
+  "5: addi r1, r1, 1 | r1=11",
+  "6: blt r1, r2, 3 | pc=3",
+  "3: lw r4, 0(r1) | r4=8",
+  "4: add r3, r3, r4 | r3=12",
+  "5: addi r1, r1, 1 | r1=12",
+  "6: blt r1, r2, 3 | pc=3",
+  "3: lw r4, 0(r1) | r4=15",
+  "4: add r3, r3, r4 | r3=27",
+  "5: addi r1, r1, 1 | r1=13",
+  "6: blt r1, r2, 3 | pc=3",
+  "3: lw r4, 0(r1) | r4=16",
+  "4: add r3, r3, r4 | r3=43",
+  "5: addi r1, r1, 1 | r1=14",
+  "6: blt r1, r2, 3 | pc=3",
+  "3: lw r4, 0(r1) | r4=23",
+  "4: add r3, r3, r4 | r3=66",
+  "5: addi r1, r1, 1 | r1=15",
+  "6: blt r1, r2, 3 | pc=3",
+  "3: lw r4, 0(r1) | r4=42",
+  "4: add r3, r3, r4 | r3=108",
+  "5: addi r1, r1, 1 | r1=16",
+  "6: blt r1, r2, 3 | not taken",
+  "7: sw r3, 4(r2) | mem[20]=108",
+  "8: out r3 | out 108",
+  "9: halt | halted"
+ ],
+ "pipeline": {
+  "status": "halted",
+  "instructions": 30,
+  "cycles": 50,
+  "load_use": 6,
+  "mul_div": 0,
+  "branches": 10
+ },
+ "out_of_order": {
+  "status": "halted",
+  "cycles": 44,
+  "saved": 6,
+  "start": [3, 4, 5, 6, 8, 8, 9, 12, 14, 14, 15, 18, 20, 20, 21, 24, 26, 26, 27, 30, 32, 32, 33, 36, 38, 38, 39, 40, 41, 42]
+ }
+}

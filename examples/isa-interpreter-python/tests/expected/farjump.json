@@ -1,0 +1,37 @@
+{
+ "name": "farjump",
+ "visible": false,
+ "source": "# Jumps to a label after the last instruction.\n        li   r1, 1\n        li   r2, 1\n        beq  r1, r2, end\n        halt\nend:\n",
+ "max_steps": 1000,
+ "code": [
+  ["li", 1, 1],
+  ["li", 2, 1],
+  ["beq", 1, 2, 4],
+  ["halt"]
+ ],
+ "data": [],
+ "words": [301989889, 335544321, 2994733060, 0],
+ "final": {
+  "status": "error",
+  "error": "pc 4 is outside the program",
+  "pc": 4,
+  "steps": 3,
+  "regs": [0, 1, 1, 0, 0, 0, 0, 0],
+  "mem": [],
+  "output": []
+ },
+ "trace": [
+  "0: li r1, 1 | r1=1",
+  "1: li r2, 1 | r2=1",
+  "2: beq r1, r2, 4 | pc=4",
+  "error: pc 4 is outside the program"
+ ],
+ "pipeline": {
+  "status": "error",
+  "error": "pc 4 is outside the program"
+ },
+ "out_of_order": {
+  "status": "error",
+  "error": "pc 4 is outside the program"
+ }
+}

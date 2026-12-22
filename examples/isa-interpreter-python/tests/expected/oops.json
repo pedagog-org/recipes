@@ -1,0 +1,50 @@
+{
+ "name": "oops",
+ "visible": true,
+ "source": "# A bug: the loop divides by r2 after it has counted down to zero.\n        li   r1, 60\n        li   r2, 3\nloop:   div  r3, r1, r2\n        out  r3\n        addi r2, r2, -1\n        jmp  loop\n",
+ "max_steps": 1000,
+ "code": [
+  ["li", 1, 60],
+  ["li", 2, 3],
+  ["div", 3, 1, 2],
+  ["out", 3],
+  ["addi", 2, 2, -1],
+  ["jmp", 2]
+ ],
+ "data": [],
+ "words": [301989948, 335544323, 1448083456, 4127195136, 2223046655, 3758096386],
+ "final": {
+  "status": "error",
+  "error": "division by zero at pc 2",
+  "pc": 2,
+  "steps": 14,
+  "regs": [0, 60, 0, 60, 0, 0, 0, 0],
+  "mem": [],
+  "output": [20, 30, 60]
+ },
+ "trace": [
+  "0: li r1, 60 | r1=60",
+  "1: li r2, 3 | r2=3",
+  "2: div r3, r1, r2 | r3=20",
+  "3: out r3 | out 20",
+  "4: addi r2, r2, -1 | r2=2",
+  "5: jmp 2 | pc=2",
+  "2: div r3, r1, r2 | r3=30",
+  "3: out r3 | out 30",
+  "4: addi r2, r2, -1 | r2=1",
+  "5: jmp 2 | pc=2",
+  "2: div r3, r1, r2 | r3=60",
+  "3: out r3 | out 60",
+  "4: addi r2, r2, -1 | r2=0",
+  "5: jmp 2 | pc=2",
+  "error: division by zero at pc 2"
+ ],
+ "pipeline": {
+  "status": "error",
+  "error": "division by zero at pc 2"
+ },
+ "out_of_order": {
+  "status": "error",
+  "error": "division by zero at pc 2"
+ }
+}

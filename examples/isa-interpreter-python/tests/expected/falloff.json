@@ -1,0 +1,38 @@
+{
+ "name": "falloff",
+ "visible": false,
+ "source": "# Forgets to halt, so it runs off the end of the program.\n        li   r1, 2\n        li   r2, 3\n        mul  r3, r1, r2\n        out  r3\n",
+ "max_steps": 1000,
+ "code": [
+  ["li", 1, 2],
+  ["li", 2, 3],
+  ["mul", 3, 1, 2],
+  ["out", 3]
+ ],
+ "data": [],
+ "words": [301989890, 335544323, 1179648000, 4127195136],
+ "final": {
+  "status": "error",
+  "error": "pc 4 is outside the program",
+  "pc": 4,
+  "steps": 4,
+  "regs": [0, 2, 3, 6, 0, 0, 0, 0],
+  "mem": [],
+  "output": [6]
+ },
+ "trace": [
+  "0: li r1, 2 | r1=2",
+  "1: li r2, 3 | r2=3",
+  "2: mul r3, r1, r2 | r3=6",
+  "3: out r3 | out 6",
+  "error: pc 4 is outside the program"
+ ],
+ "pipeline": {
+  "status": "error",
+  "error": "pc 4 is outside the program"
+ },
+ "out_of_order": {
+  "status": "error",
+  "error": "pc 4 is outside the program"
+ }
+}

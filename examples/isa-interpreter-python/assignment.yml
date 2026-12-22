@@ -1,0 +1,29 @@
+# Minnow: students build an interpreter for a small instruction set of our own
+# (8 registers, 16 instructions, 16-bit words), step by step, in a VS Code
+# workspace with the Python extension. starter/README.md is the statement.
+#   1  assemble() and decode()                    20 points
+#   2  Machine: step(), run(), errors, step limit  30
+#   3  trace(): one diff-friendly line per step    20
+#   4  pipeline(): in-order 5-stage cycle counts   30
+#   5  out_of_order(): extra credit (BONUS)        +10
+# The solution scores 110 of 100.
+#
+# Each part is tested on small examples, the sample programs (starter/programs,
+# visible) and hidden ones (tests/programs, feedback after the deadline). The
+# expected results live in tests/expected; after adding or changing a program,
+# run `python3 tests/regenerate.py`, which also rewrites the samples' .trace
+# files and expected.json that the starter's check.py reads.
+id: isa-interpreter-python
+name: "Minnow: an instruction-set interpreter (Python)"
+environment:
+  os: ubuntu-22
+  platform:
+    kind: workspace
+    params:
+      extensions:
+        install:
+          - ms-python.python
+  toolchains:
+    - python:3.12
+testing:
+  framework: pytest:3
