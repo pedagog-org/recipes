@@ -106,9 +106,12 @@ hooks:
         run:
           - |
             mkdir -p /etc/vscode
-            jq -n --argjson exts '{extensions.install+extensions.allow:json}' '
+            # Allowed: what the assignment lists, and whatever installing it
+            # pulled in (an extension's dependencies and pack members).
+            jq -n --argjson exts '{extensions.install+extensions.allow:json}' \
+              --slurpfile installed /var/lib/code-server/extensions/extensions.json '
               {{
-                "AllowedExtensions": ($exts | map({{(.): true}}) | add // {{}}),
+                "AllowedExtensions": ($exts + ($installed[0] | map(.identifier.id)) | unique | map({{(.): true}}) | add // {{}}),
                 "DisableAIFeatures": ({ai} | not),
                 "ChatPluginsEnabled": {ai},
                 "Claude3PIntegration": {ai},
@@ -128,7 +131,8 @@ hooks:
             {{
               "extensions.autoUpdate": false,
               "extensions.autoCheckUpdates": false,
-              "workbench.startupEditor": "none",
+              "workbench.startupEditor": "readme",
+              "workbench.secondarySideBar.defaultVisibility": "hidden",
               "workbench.tips.enabled": false,
               "workbench.welcomePage.walkthroughs.openOnInstall": false
             }}
