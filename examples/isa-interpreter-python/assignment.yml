@@ -23,6 +23,8 @@ environment:
       extensions:
         install:
           - ms-python.python
+          # Open VSX has no Pylance; basedpyright gives completion and type checking.
+          - detachhead.basedpyright
   toolchains:
     - python:3.12
 testing:
