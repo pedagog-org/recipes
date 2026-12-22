@@ -1,0 +1,15 @@
+0: li r1, 60 | r1=60
+1: li r2, 3 | r2=3
+2: div r3, r1, r2 | r3=20
+3: out r3 | out 20
+4: addi r2, r2, -1 | r2=2
+5: jmp 2 | pc=2
+2: div r3, r1, r2 | r3=30
+3: out r3 | out 30
+4: addi r2, r2, -1 | r2=1
+5: jmp 2 | pc=2
+2: div r3, r1, r2 | r3=60
+3: out r3 | out 60
+4: addi r2, r2, -1 | r2=0
+5: jmp 2 | pc=2
+error: division by zero at pc 2
