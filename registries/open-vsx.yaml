@@ -3,12 +3,34 @@ id: open-vsx
 namespace: vscode
 contract: 1
 interface:
-  # Built from registry-open-vsx ce177e5 (multi-arch: linux/amd64, linux/arm64).
-  image: ghcr.io/pedagog-org/registry-open-vsx:0.2.0@sha256:655a720264981f915d2dc2bcff644fd29f523b739add02880640aef8c43e7963
+  # Built from registry-open-vsx 933d38e (multi-arch: linux/amd64, linux/arm64).
+  image: ghcr.io/pedagog-org/registry-open-vsx:0.3.0@sha256:21823e7fd876e24d0b19aecb036be0ee3fbf9c3fa837ab575c0029efab258778
 # The API, and the CDN its file downloads redirect to.
 network: [open-vsx.org, openvsx.eclipsecontent.org]
 needs: { platform: workspace }
-context: { requires: { vscode: "{platform.vscode}" } }
+context:
+  requires: { vscode: "{platform.vscode}" }
+  # Extensions Open VSX doesn't have, with why and what to do instead, for the
+  # notes on pack members a lock leaves out. Each alternative is on Open VSX.
+  missing:
+    ms-python.vscode-pylance:
+      why: Microsoft licenses Pylance only for its own VS Code.
+      remedy: For the same features, add detachhead.basedpyright (open source, on Open VSX).
+    ms-vscode.cpptools:
+      why: Microsoft licenses the C/C++ extension only for its own VS Code.
+      remedy: For the same features, add llvm-vs-code-extensions.vscode-clangd (open source, on Open VSX).
+    ms-dotnettools.csdevkit:
+      why: Microsoft licenses C# Dev Kit only for its own VS Code.
+      remedy: For C# support, add muhammad-sammy.csharp (built from Microsoft's open-source C# extension, on Open VSX).
+    ms-dotnettools.csharp:
+      why: Microsoft licenses its C# extension only for its own VS Code.
+      remedy: For C# support, add muhammad-sammy.csharp (built from Microsoft's open-source C# extension, on Open VSX).
+    ms-vscode-remote.remote-ssh:
+      why: Microsoft licenses Remote - SSH only for its own VS Code.
+      remedy: A workspace session doesn't need it; it already runs on the server.
+    ms-vsliveshare.vsliveshare:
+      why: Microsoft licenses Live Share only for its own VS Code.
+      remedy: A workspace session doesn't need it.
 install:
   build: code-server --install-extension {file}
   session: code-server --install-extension {file}
