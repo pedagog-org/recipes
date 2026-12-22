@@ -3,8 +3,8 @@ id: open-vsx
 namespace: vscode
 contract: 1
 interface:
-  # Built from registry-open-vsx a69681a (multi-arch: linux/amd64, linux/arm64).
-  image: ghcr.io/pedagog-org/registry-open-vsx:0.1.0@sha256:96c3e19e87e196568ee0e30ba83d9e417de3fee3c5ec143945cb1ca1ea87b1e9
+  # Built from registry-open-vsx ce177e5 (multi-arch: linux/amd64, linux/arm64).
+  image: ghcr.io/pedagog-org/registry-open-vsx:0.2.0@sha256:655a720264981f915d2dc2bcff644fd29f523b739add02880640aef8c43e7963
 # The API, and the CDN its file downloads redirect to.
 network: [open-vsx.org, openvsx.eclipsecontent.org]
 needs: { platform: workspace }
