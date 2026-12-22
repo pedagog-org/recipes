@@ -8,16 +8,17 @@ os: ubuntu-22
 # comes only from the tests. Since 3.1, a test's name can be hidden apart from
 # its score (@visibility(name=HIDDEN)). 3.1.1: a timeout is always a timeout,
 # several checks without points= are all-or-nothing, and test helpers take
-# precedence over student modules of the same name.
+# precedence over student modules of the same name. 3.1.2: that note names the
+# ignored file or folder, in code spans.
 # Installed offline from the release's wheel bundle into a venv that still sees
 # the system site-packages, using the python3 its parent toolchain put on PATH.
 ingredients:
   - output: pedagog-pytest-bundle.tar.gz
-    sha256: 1405ef497fed8cd15ea891384f0ffe291b5a21a7d9fd976f7ad137fce347a7d6
+    sha256: 0cb684324b7c0546c0ad92855eb818077c2ac7e1fd262b8e88ded9c919cdd976
     github:
       repo: pedagog-org/python-pytest
-      asset: pedagog-pytest-3.1.1-bundle.tar.gz
-      tag: v3.1.1
+      asset: pedagog-pytest-3.1.2-bundle.tar.gz
+      tag: v3.1.2
 steps:
   - name: Install pedagog-pytest 3
     run:
@@ -26,7 +27,7 @@ steps:
         if [ ! -f "$bundle" ]; then
           bundle=/tmp/pedagog-pytest-bundle.tar.gz
           curl -fsSL -o "$bundle" \
-            https://github.com/pedagog-org/python-pytest/releases/download/v3.1.1/pedagog-pytest-3.1.1-bundle.tar.gz
+            https://github.com/pedagog-org/python-pytest/releases/download/v3.1.2/pedagog-pytest-3.1.2-bundle.tar.gz
         fi
         mkdir -p /tmp/pedagog-pytest && tar -xzf "$bundle" -C /tmp/pedagog-pytest
         python3 -m venv --system-site-packages /opt/pedagog/pytest
