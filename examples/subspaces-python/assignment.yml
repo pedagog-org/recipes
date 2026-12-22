@@ -20,3 +20,7 @@ testing:
 submission:
   include: ["*.py"]
   required: [linalg.py]
+# Open as soon as it is uploaded, with no due date; a course sets its own.
+policy:
+  dates:
+    open: always

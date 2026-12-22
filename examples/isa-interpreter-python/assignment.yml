@@ -29,3 +29,7 @@ environment:
     - python:3.12
 testing:
   framework: pytest:3
+# Open as soon as it is uploaded, with no due date; a course sets its own.
+policy:
+  dates:
+    open: always
