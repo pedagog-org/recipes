@@ -6,16 +6,18 @@ os: ubuntu-22
 # Version 3 writes results format 3: rubric parts nest inside a test (each with
 # its own points, `worth=` rescaling and per-part visibility), and visibility
 # comes only from the tests. Since 3.1, a test's name can be hidden apart from
-# its score (@visibility(name=HIDDEN)).
+# its score (@visibility(name=HIDDEN)). 3.1.1: a timeout is always a timeout,
+# several checks without points= are all-or-nothing, and test helpers take
+# precedence over student modules of the same name.
 # Installed offline from the release's wheel bundle into a venv that still sees
 # the system site-packages, using the python3 its parent toolchain put on PATH.
 ingredients:
   - output: pedagog-pytest-bundle.tar.gz
-    sha256: b82367ecf5dc0a922f75c428b915a575ec07e7c3c4829470b57cb235acd3b8be
+    sha256: 1405ef497fed8cd15ea891384f0ffe291b5a21a7d9fd976f7ad137fce347a7d6
     github:
       repo: pedagog-org/python-pytest
-      asset: pedagog-pytest-3.1.0-bundle.tar.gz
-      tag: v3.1.0
+      asset: pedagog-pytest-3.1.1-bundle.tar.gz
+      tag: v3.1.1
 steps:
   - name: Install pedagog-pytest 3
     run:
@@ -24,7 +26,7 @@ steps:
         if [ ! -f "$bundle" ]; then
           bundle=/tmp/pedagog-pytest-bundle.tar.gz
           curl -fsSL -o "$bundle" \
-            https://github.com/pedagog-org/python-pytest/releases/download/v3.1.0/pedagog-pytest-3.1.0-bundle.tar.gz
+            https://github.com/pedagog-org/python-pytest/releases/download/v3.1.1/pedagog-pytest-3.1.1-bundle.tar.gz
         fi
         mkdir -p /tmp/pedagog-pytest && tar -xzf "$bundle" -C /tmp/pedagog-pytest
         python3 -m venv --system-site-packages /opt/pedagog/pytest
