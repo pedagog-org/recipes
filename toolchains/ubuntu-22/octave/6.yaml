@@ -1,0 +1,9 @@
+id: octave
+version: "6"
+os: ubuntu-22
+# GNU Octave 6.4 (Ubuntu 22.04's) for MATLAB-style assignments, command line
+# only (`octave-cli`): without the recommended packages there's no GUI or Qt.
+steps:
+  - name: Install Octave
+    run:
+      - apt-get update && apt-get install -y --no-install-recommends octave
