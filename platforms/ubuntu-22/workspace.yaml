@@ -181,6 +181,22 @@ hooks:
             chmod 755 /usr/local/bin/pedagog-start /usr/local/bin/pedagog-shell
             echo /usr/local/bin/pedagog-shell >> /etc/shells
             usermod -s /usr/local/bin/pedagog-shell student
+      - name: Write the Pedagog logo
+        run:
+          - |
+            mkdir -p /usr/share/pedagog
+            cat > /usr/share/pedagog/logo.svg << 'SVG'
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+              <style>
+                .ink {{ fill: #151920; }} .bar {{ fill: #2a3fb3; }}
+                @media (prefers-color-scheme: dark) {{ .ink {{ fill: #e9ebef; }} .bar {{ fill: #a3b1ff; }} }}
+              </style>
+              <rect class="ink" x="11" y="10" width="10" height="44" rx="3.5"/>
+              <rect class="bar" x="25" y="10" width="28" height="10" rx="3.5"/>
+              <rect class="bar" x="25" y="24" width="28" height="10" rx="3.5"/>
+              <rect class="ink" x="25" y="38" width="9" height="14" rx="2"/>
+            </svg>
+            SVG
   entrypoint:
     - /usr/local/bin/pedagog-start
     - --bind-addr
@@ -189,6 +205,10 @@ hooks:
     - none
     - --disable-update-check
     - --disable-workspace-trust
+    - --app-name
+    - Pedagog
+    - --app-icon
+    - /usr/share/pedagog/logo.svg
     - --extensions-dir
     - /var/lib/code-server/extensions
     - /home/student/workspace
