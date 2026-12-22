@@ -1,0 +1,14 @@
+0: li r1, 47 | r1=47
+1: li r2, 5 | r2=5
+2: div r3, r1, r2 | r3=9
+3: mul r4, r3, r2 | r4=45
+4: sub r5, r1, r4 | r5=2
+5: out r3 | out 9
+6: out r5 | out 2
+7: li r2, -5 | r2=-5
+8: div r3, r1, r2 | r3=-9
+9: mul r4, r3, r2 | r4=45
+10: sub r5, r1, r4 | r5=2
+11: out r3 | out -9
+12: out r5 | out 2
+13: halt | halted

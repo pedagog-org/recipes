@@ -1,0 +1,67 @@
+{
+ "name": "signs",
+ "visible": false,
+ "source": "# Division rounds toward zero; and/or work on 16-bit two's complement.\n        li   r1, -7\n        li   r2, 2\n        div  r3, r1, r2     # -3, not -4\n        out  r3\n        li   r4, -2\n        li   r5, 7\n        div  r3, r5, r4     # -3\n        out  r3\n        div  r3, r1, r4     # 3\n        out  r3\n        li   r6, 0x0F0F\n        and  r7, r1, r6     # -7 is 0xFFF9 -> 0x0F09\n        out  r7\n        or   r7, r1, r6     # 0xFFFF = -1\n        out  r7\n        halt\n",
+ "max_steps": 1000,
+ "code": [
+  ["li", 1, -7],
+  ["li", 2, 2],
+  ["div", 3, 1, 2],
+  ["out", 3],
+  ["li", 4, -2],
+  ["li", 5, 7],
+  ["div", 3, 5, 4],
+  ["out", 3],
+  ["div", 3, 1, 4],
+  ["out", 3],
+  ["li", 6, 3855],
+  ["and", 7, 1, 6],
+  ["out", 7],
+  ["or", 7, 1, 6],
+  ["out", 7],
+  ["halt"]
+ ],
+ "data": [],
+ "words": [302055417, 335544322, 1448083456, 4127195136, 402718718, 436207623, 1465909248, 4127195136, 1449132032, 4127195136, 469765903, 1852833792, 4261412864, 2121269248, 4261412864, 0],
+ "final": {
+  "status": "halted",
+  "error": null,
+  "pc": 15,
+  "steps": 16,
+  "regs": [0, -7, 2, 3, -2, 7, 3855, -1],
+  "mem": [],
+  "output": [-3, -3, 3, 3849, -1]
+ },
+ "trace": [
+  "0: li r1, -7 | r1=-7",
+  "1: li r2, 2 | r2=2",
+  "2: div r3, r1, r2 | r3=-3",
+  "3: out r3 | out -3",
+  "4: li r4, -2 | r4=-2",
+  "5: li r5, 7 | r5=7",
+  "6: div r3, r5, r4 | r3=-3",
+  "7: out r3 | out -3",
+  "8: div r3, r1, r4 | r3=3",
+  "9: out r3 | out 3",
+  "10: li r6, 3855 | r6=3855",
+  "11: and r7, r1, r6 | r7=3849",
+  "12: out r7 | out 3849",
+  "13: or r7, r1, r6 | r7=-1",
+  "14: out r7 | out -1",
+  "15: halt | halted"
+ ],
+ "pipeline": {
+  "status": "halted",
+  "instructions": 16,
+  "cycles": 26,
+  "load_use": 0,
+  "mul_div": 6,
+  "branches": 0
+ },
+ "out_of_order": {
+  "status": "halted",
+  "cycles": 20,
+  "saved": 6,
+  "start": [3, 4, 5, 8, 7, 8, 9, 12, 12, 15, 13, 14, 15, 16, 17, 18]
+ }
+}
