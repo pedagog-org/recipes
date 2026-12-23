@@ -4,18 +4,23 @@ id: c-man-pages
 # multiverse, not main.
 version: "5"
 os: ubuntu-22
-# Only with the workspace's man_pages param on: otherwise dpkg leaves every
-# page out, so the install stops with a message saying so. Recipes can't
-# require a platform param yet.
+# Works on its own: dpkg keeps sections 2 and 3 (the minimal image leaves
+# every manual page out), and `man` is the real one. The workspace's
+# man_pages param restores the rest.
 steps:
-  - name: Check the manual pages are on
+  - name: Install the C library's manual pages
     run:
       - |
-        if grep -q '^path-exclude=/usr/share/man/' /etc/dpkg/dpkg.cfg.d/excludes 2>/dev/null; then
-          echo "c-man-pages:5 installs manual pages, but this image leaves them out." >&2
-          echo "help: set man_pages: true under environment.platform.params in assignment.yml" >&2
-          exit 1
+        if [ -f /etc/dpkg/dpkg.cfg.d/excludes ]; then
+          printf '%s\n' 'path-include=/usr/share/man/man2/*' 'path-include=/usr/share/man/man3/*' \
+            >> /etc/dpkg/dpkg.cfg.d/excludes
         fi
-  - name: Install the C library's manual pages
-    packages:
-      - manpages-dev
+        apt-get update
+        # --reinstall: gcc may have brought manpages-dev already, without its pages.
+        apt-get install -y --no-install-recommends --reinstall man-db manpages-dev
+        rm -rf /var/lib/apt/lists/*
+        if [ "$(dpkg-divert --truename /usr/bin/man)" = /usr/bin/man.REAL ]; then
+          rm -f /usr/bin/man
+          dpkg-divert --quiet --local --rename --remove /usr/bin/man
+        fi
+        mandb -q

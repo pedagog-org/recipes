@@ -1,7 +1,8 @@
 # Students read the manual as they go: `man gcc`, `man ls`, `man git`, and
-# with gcc's c-man-pages addon `man 3 printf`. The minimal Ubuntu image
-# leaves manual pages out; the workspace's man_pages param restores them
-# (about 11 MB), here and in the toolchains installed after it.
+# `man 3 printf`. The minimal Ubuntu image leaves manual pages out; the
+# workspace's man_pages param restores them (about 11 MB), here and in the
+# toolchains installed after it. gcc's c-man-pages addon adds the C library's
+# (sections 2 and 3), with or without man_pages.
 id: man-pages
 name: Manual Pages
 environment:
