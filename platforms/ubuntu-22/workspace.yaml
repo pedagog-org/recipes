@@ -118,6 +118,8 @@ hooks:
             chmod -R a=rX /var/lib/code-server/extensions
       # Every terminal, and every task and debugger that runs in one, starts
       # pedagog-terminal: the code-server fork lets policy.json lock these.
+      # It's called bash, as VS Code adds its shell integration only to a
+      # shell of that name.
       - name: Write policy
         run:
           - |
@@ -136,9 +138,9 @@ hooks:
                 "TelemetryLevel": "off",
                 "UpdateMode": "none",
                 "EnableFeedback": false,
-                "TerminalProfilesLinux": {{ "pedagog": {{ "path": "/usr/local/bin/pedagog-terminal" }} }},
+                "TerminalProfilesLinux": {{ "pedagog": {{ "path": "/usr/local/lib/pedagog-terminal/bash" }} }},
                 "TerminalDefaultProfileLinux": "pedagog",
-                "TerminalAutomationProfileLinux": {{ "path": "/usr/local/bin/pedagog-terminal" }}
+                "TerminalAutomationProfileLinux": {{ "path": "/usr/local/lib/pedagog-terminal/bash" }}
               }}
             ' > /etc/vscode/policy.json
       - name: Write machine settings
@@ -160,10 +162,10 @@ hooks:
       # The runtime params take effect at each session's start: pedagog-start
       # won't start code-server without a true or false for each, and
       # pedagog-shell (the student's shell) runs bash only while the terminal
-      # is on. pedagog-terminal is every terminal's (policy.json locks the
-      # default and automation profiles to it): the same, through pedagog
-      # shell (/opt/pedagog, the session's), which records it, while
-      # record_terminals is on. All are root-owned.
+      # is on. pedagog-terminal (a file named bash) is every terminal's
+      # (policy.json locks the default and automation profiles to it): the
+      # same, through pedagog shell (/opt/pedagog, the session's), which
+      # records it, while record_terminals is on. All are root-owned.
       - name: Write the start-up script
         run:
           - |
@@ -202,7 +204,8 @@ hooks:
             fi
             exec /bin/bash "$@"
             SHELL
-            cat > /usr/local/bin/pedagog-terminal << 'TERMINAL'
+            mkdir -p /usr/local/lib/pedagog-terminal
+            cat > /usr/local/lib/pedagog-terminal/bash << 'TERMINAL'
             #!/bin/sh
             # Every terminal: the student's shell, recorded while the session's
             # record_terminals is on.
@@ -215,7 +218,7 @@ hooks:
             fi
             exec /bin/bash "$@"
             TERMINAL
-            chmod 755 /usr/local/bin/pedagog-start /usr/local/bin/pedagog-shell /usr/local/bin/pedagog-terminal
+            chmod 755 /usr/local/bin/pedagog-start /usr/local/bin/pedagog-shell /usr/local/lib/pedagog-terminal/bash
             echo /usr/local/bin/pedagog-shell >> /etc/shells
             usermod -s /usr/local/bin/pedagog-shell student
       - name: Write the Pedagog logo
