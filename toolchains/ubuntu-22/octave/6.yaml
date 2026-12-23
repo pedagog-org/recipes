@@ -6,4 +6,6 @@ os: ubuntu-22
 steps:
   - name: Install Octave
     run:
-      - apt-get update && apt-get install -y --no-install-recommends octave
+      - >-
+        apt-get update && apt-get install -y --no-install-recommends octave
+        && rm -rf /var/lib/apt/lists/*

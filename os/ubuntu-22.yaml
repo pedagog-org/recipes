@@ -9,8 +9,13 @@ hooks:
           # Persisted in the debconf db, so no later apt step can block on a prompt
           # (e.g. tzdata asking for a time zone).
           - echo 'debconf debconf/frontend select Noninteractive' | debconf-set-selections
-          - apt-get update && apt-get upgrade -y
-          - apt-get install -y ca-certificates curl jq
+          # The index is removed in the step that fetched it: removed in a
+          # later step, it'd stay in this layer of every image. Each step that
+          # installs fetches its own (the install hook does).
+          - >-
+            apt-get update && apt-get upgrade -y
+            && apt-get install -y ca-certificates curl jq
+            && rm -rf /var/lib/apt/lists/*
           - useradd -m -s /bin/bash student
           # Test runs: grader owns the hidden tests/solution and runs the harness;
           # runner executes student code under process isolation. Fixed system uids.
@@ -28,11 +33,12 @@ hooks:
     install:
       args: [packages]
       steps:
-        # The index is refreshed in the same step: a step that runs again never
-        # installs from the base image's (by then stale) index, and a cached one
-        # keeps the index it installed with.
+        # Each install fetches the index and removes it in the same step: the
+        # image keeps none (a later step that installs without the hook runs
+        # `apt-get update` itself), and a step that runs again never installs
+        # from a stale one.
         - run:
-            - apt-get update && apt-get install -y {packages}
+            - apt-get update && apt-get install -y {packages} && rm -rf /var/lib/apt/lists/*
     remove:
       args: [packages]
       steps:
