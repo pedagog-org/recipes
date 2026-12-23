@@ -221,6 +221,11 @@ hooks:
             chmod 755 /usr/local/bin/pedagog-start /usr/local/bin/pedagog-shell /usr/local/lib/pedagog-terminal/bash
             echo /usr/local/bin/pedagog-shell >> /etc/shells
             usermod -s /usr/local/bin/pedagog-shell student
+            # A bash started in a recorded terminal lists its commands too:
+            # pedagog gives it the hook only under a recorded terminal.
+            cat >> /etc/bash.bashrc << 'HOOK'
+            [ -x /opt/pedagog/bin/pedagog ] && eval "$(/opt/pedagog/bin/pedagog shell --hook "$$")"
+            HOOK
       - name: Write the Pedagog logo
         run:
           - |
