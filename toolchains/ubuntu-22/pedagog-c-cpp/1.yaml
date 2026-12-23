@@ -1,0 +1,33 @@
+id: pedagog-c-cpp
+version: "1"
+os: ubuntu-22
+# The c-cpp test framework's helper (github.com/pedagog-org/python-pytest,
+# c-cpp/): compiles the student's C and C++ as `runner`, runs I/O tests and
+# Python special checks on pedagog-pytest, and points /pedagog/bin/run-tests at
+# its own launcher. Authors list only the compiler (gcc:13 offers it as an
+# addon); python and pedagog-pytest come through `requires` and install first.
+# 1.0.0: I/O tests and special checks (no unit tests, so no libclang yet).
+# Needs pedagog-pytest 3.2 or later (PyYAML comes with its bundle).
+requires: { python: ["3.11", "3.12"], pedagog-pytest: ["3"] }
+ingredients:
+  - output: pedagog-c-cpp-bundle.tar.gz
+    # TODO before merging: the sha256 of the c-cpp-v1.0.0 release's bundle.
+    sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+    github:
+      repo: pedagog-org/python-pytest
+      asset: pedagog-c-cpp-1.0.0-bundle.tar.gz
+      tag: c-cpp-v1.0.0
+steps:
+  - name: Install pedagog-c-cpp 1
+    run:
+      - |
+        bundle="$(vend pedagog-c-cpp-bundle.tar.gz)"
+        if [ ! -f "$bundle" ]; then
+          bundle=/tmp/pedagog-c-cpp-bundle.tar.gz
+          curl -fsSL -o "$bundle" \
+            https://github.com/pedagog-org/python-pytest/releases/download/c-cpp-v1.0.0/pedagog-c-cpp-1.0.0-bundle.tar.gz
+        fi
+        mkdir -p /tmp/pedagog-c-cpp && tar -xzf "$bundle" -C /tmp/pedagog-c-cpp
+        /opt/pedagog/pytest/bin/pip install --no-index --find-links /tmp/pedagog-c-cpp/wheels pedagog-c-cpp
+        ln -sf /opt/pedagog/pytest/bin/pedagog-c-cpp-run-tests /pedagog/bin/run-tests
+        rm -rf /tmp/pedagog-c-cpp /tmp/pedagog-c-cpp-bundle.tar.gz
