@@ -16,3 +16,4 @@ steps:
 addons:
   gdb: ["12"]
   valgrind: ["3"]
+  c-man-pages: ["5"]
