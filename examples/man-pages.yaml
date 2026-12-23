@@ -1,0 +1,14 @@
+# Students read the manual as they go: `man gcc`, `man ls`, `man git`.
+# The minimal Ubuntu image leaves manual pages out; the workspace's
+# man_pages param restores them (about 11 MB), here and in the toolchains
+# installed after it.
+id: man-pages
+name: Manual Pages
+environment:
+  os: ubuntu-22
+  platform:
+    kind: workspace
+    params:
+      man_pages: true
+  toolchains:
+    - gcc:12
