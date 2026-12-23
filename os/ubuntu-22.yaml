@@ -14,7 +14,7 @@ hooks:
           # installs fetches its own (the install hook does).
           - >-
             apt-get update && apt-get upgrade -y
-            && apt-get install -y ca-certificates curl jq
+            && apt-get install -y --no-install-recommends ca-certificates curl jq
             && rm -rf /var/lib/apt/lists/*
           - useradd -m -s /bin/bash student
           # Test runs: grader owns the hidden tests/solution and runs the harness;
@@ -38,7 +38,7 @@ hooks:
         # `apt-get update` itself), and a step that runs again never installs
         # from a stale one.
         - run:
-            - apt-get update && apt-get install -y {packages} && rm -rf /var/lib/apt/lists/*
+            - apt-get update && apt-get install -y --no-install-recommends {packages} && rm -rf /var/lib/apt/lists/*
     remove:
       args: [packages]
       steps:

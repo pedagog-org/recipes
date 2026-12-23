@@ -9,6 +9,8 @@ steps:
   - name: Install add-apt-repository
     packages:
       - software-properties-common
+      # add-apt-repository's key import needs it; only recommended.
+      - gpg-agent
   - name: Add ubuntu-toolchain-r PPA (gcc 13 isn't in jammy's archive)
     run:
       # -n: the install below fetches the index (it'd stay in this layer).
