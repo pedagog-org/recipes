@@ -1,13 +1,13 @@
 # UCF HSPT 2022, "A Very Hard Problem": a contest problem graded on the tournament's
-# judge data. Students upload one C or C++ file that reads standard input and
-# writes standard output; starter/ has the statement and the sample. Credit:
-# README.md.
+# judge data, in a workspace. Students write one C or C++ file that reads
+# standard input and writes standard output; starter/ has the statement and
+# the sample. Credit: README.md.
 id: hspt22-hard
 name: "HSPT 2022: A Very Hard Problem"
 environment:
   os: ubuntu-22
   platform:
-    kind: upload
+    kind: workspace
   toolchains:
     - gcc:13
 testing:
