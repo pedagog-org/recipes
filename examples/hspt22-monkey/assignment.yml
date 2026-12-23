@@ -1,0 +1,24 @@
+# UCF HSPT 2022, "Monkey Madness": a contest problem graded on the tournament's
+# judge data. Students upload one C or C++ file that reads standard input and
+# writes standard output; starter/ has the statement and the sample. Credit:
+# README.md.
+id: hspt22-monkey
+name: "HSPT 2022: Monkey Madness"
+environment:
+  os: ubuntu-22
+  platform:
+    kind: upload
+  toolchains:
+    - gcc:13
+testing:
+  framework:
+    id: c-cpp:1
+    # The one submitted file is the program, C or C++. Contest solutions may
+    # recurse deeply, so the stack is 64 MB rather than 8.
+    options: { defaults: { stack_mb: 64 } }
+submission:
+  include: ["*.c", "*.cpp"]
+# Open as soon as it is uploaded, with no due date; a course sets its own.
+policy:
+  dates:
+    open: always
