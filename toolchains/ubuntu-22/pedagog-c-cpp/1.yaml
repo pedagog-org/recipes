@@ -7,7 +7,8 @@ os: ubuntu-22
 # its own launcher. Authors list only the compiler (gcc:13 offers it as an
 # addon); python and pedagog-pytest come through `requires` and install first.
 # 1.0.0: I/O tests and special checks (no unit tests, so no libclang yet).
-# Needs pedagog-pytest 3.2 or later (PyYAML comes with its bundle).
+# Needs pedagog-pytest 3.2, not 3.3 (it uses pedagog-pytest internals): moving
+# pedagog-pytest 3 to 3.3 needs a pedagog-c-cpp release first.
 requires: { python: ["3.11", "3.12"], pedagog-pytest: ["3"] }
 ingredients:
   - output: pedagog-c-cpp-bundle.tar.gz
