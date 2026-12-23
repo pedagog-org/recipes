@@ -70,6 +70,10 @@ hooks:
         type: bool
         default: false
         info: "whether to enable AI features in code-server"
+      man_pages:
+        type: bool
+        default: false
+        info: "whether `man` works: restores the manual pages the minimal Ubuntu image leaves out"
       extensions:
         type: map
         info: "VS Code extension configuration"
@@ -83,6 +87,34 @@ hooks:
             default: []
             info: "additional extension IDs to permit at runtime"
     steps:
+      # The tools a terminal is expected to have, which the minimal Ubuntu
+      # image leaves out. First, so a code-server bump doesn't reinstall them.
+      # The index goes in the same step: removed later, it'd still be in
+      # this layer.
+      - name: Install command-line tools
+        run:
+          - |
+            apt-get update
+            apt-get install -y --no-install-recommends \
+              less nano vim-tiny git wget zip unzip file tree procps htop \
+              man-db bash-completion
+            rm -rf /var/lib/apt/lists/*
+      # Off: `man` says the system is minimized. On: dpkg keeps manual pages
+      # (here and in every later layer), the packages already installed get
+      # theirs back, and `man` is the real one.
+      - name: Restore manual pages
+        run:
+          - |
+            if [ {man_pages} = true ]; then
+              sed -i '/^path-exclude=\/usr\/share\/man\//d' /etc/dpkg/dpkg.cfg.d/excludes
+              apt-get update
+              dpkg -S /usr/share/man/ | sed 's|, |\n|g; s|: .*$||' | sort -u \
+                | xargs apt-get install -y --reinstall --no-install-recommends
+              rm -rf /var/lib/apt/lists/*
+              rm -f /usr/bin/man
+              dpkg-divert --quiet --local --rename --remove /usr/bin/man
+              mandb -q
+            fi
       - name: Install code-server
         run:
           - |
