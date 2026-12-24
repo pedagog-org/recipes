@@ -1,0 +1,32 @@
+# UCF HSPT 2022, "What are the Odds?": a contest problem graded on the tournament's
+# judge data, in a workspace. Students write one C or C++ file that reads
+# standard input and writes standard output; starter/ has the statement and
+# the sample. Credit: README.md.
+id: hspt22-odds
+name: "HSPT 2022: What are the Odds?"
+environment:
+  os: ubuntu-22
+  platform:
+    kind: workspace
+    params:
+      extensions:
+        install:
+          # Opens the statement, odds.pdf, in a tab.
+          - mathematic.vscode-pdf
+          # Completion and diagnostics; starter/.clangd sets C17 and C++17.
+          - llvm-vs-code-extensions.vscode-clangd
+  toolchains:
+    - gcc:13
+    - clangd:14
+testing:
+  framework:
+    id: c-cpp:1
+    # The one submitted file is the program, C or C++. Contest solutions may
+    # recurse deeply, so the stack is 64 MB rather than 8.
+    options: { defaults: { stack_mb: 64 } }
+submission:
+  include: ["*.c", "*.cpp"]
+# Open as soon as it is uploaded, with no due date; a course sets its own.
+policy:
+  dates:
+    open: always
