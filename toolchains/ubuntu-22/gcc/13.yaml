@@ -11,8 +11,8 @@ steps:
       - software-properties-common
   - name: Add ubuntu-toolchain-r PPA (gcc 13 isn't in jammy's archive)
     run:
-      - add-apt-repository -y ppa:ubuntu-toolchain-r/test
-      - apt-get update
+      # -n: the install below fetches the index (it'd stay in this layer).
+      - add-apt-repository -y -n ppa:ubuntu-toolchain-r/test
   - name: Install gcc 13
     packages:
       - gcc-13
