@@ -20,6 +20,10 @@ steps:
   - name: Register gcc 13 with update-alternatives
     run:
       - update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 130 --slave /usr/bin/g++ g++ /usr/bin/g++-13
+      # cc and c++ too (Makefiles' default $(CC), Rust's linker). Masters of
+      # their own, as Ubuntu's gcc and g++ packages register them.
+      - update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-13 130
+      - update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-13 130
 addons:
   gdb: ["12"]
   valgrind: ["3"]
