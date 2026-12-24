@@ -97,7 +97,7 @@ hooks:
             apt-get update
             apt-get install -y --no-install-recommends \
               less nano vim-tiny git wget zip unzip file tree procps htop \
-              man-db bash-completion
+              man-db bash-completion make
             rm -rf /var/lib/apt/lists/*
       # Off: `man` says the system is minimized. On: dpkg keeps manual pages
       # (here and in every later layer), the packages already installed get

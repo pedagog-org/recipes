@@ -3,9 +3,13 @@ version: "6"
 os: ubuntu-22
 # GNU Octave 6.4 (Ubuntu 22.04's) for MATLAB-style assignments, command line
 # only (`octave-cli`): without the recommended packages there's no GUI or Qt.
+# Plots go through gnuplot (gnuplot-nox: no X11 or Qt), with the font Octave
+# draws text in (FreeSans), so `plot` and `print` work headless. Ghostscript
+# is what `print -dpng`, `-dpdf` and `-djpeg` convert through.
 steps:
   - name: Install Octave
     run:
       - >-
-        apt-get update && apt-get install -y --no-install-recommends octave
+        apt-get update && apt-get install -y --no-install-recommends
+        octave gnuplot-nox fonts-freefont-otf ghostscript
         && rm -rf /var/lib/apt/lists/*
