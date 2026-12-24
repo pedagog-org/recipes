@@ -8,8 +8,16 @@ environment:
   os: ubuntu-22
   platform:
     kind: workspace
+    params:
+      extensions:
+        install:
+          # Opens the statement, odds.pdf, in a tab.
+          - mathematic.vscode-pdf
+          # Completion and diagnostics; starter/.clangd sets C17 and C++17.
+          - llvm-vs-code-extensions.vscode-clangd
   toolchains:
     - gcc:13
+    - clangd:14
 testing:
   framework:
     id: c-cpp:1
