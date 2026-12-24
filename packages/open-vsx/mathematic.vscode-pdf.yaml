@@ -1,0 +1,16 @@
+# A PDF viewer (PDF.js) for workspaces: opens a .pdf, such as an assignment's
+# statement, in a VS Code tab. Apache-2.0, a verified publisher on Open VSX,
+# one file for every processor, no dependencies; 0.2.7 needs VS Code 1.145 or
+# later (the workspace platform has 1.151).
+id: mathematic.vscode-pdf
+registry: open-vsx
+licence: Apache-2.0
+cached:
+  "0.2.7":
+    depends: []
+    files:
+      # sha256 as Open VSX publishes it (…/mathematic.vscode-pdf-0.2.7.sha256).
+      any:
+        url: https://open-vsx.org/api/mathematic/vscode-pdf/0.2.7/file/mathematic.vscode-pdf-0.2.7.vsix
+        sha256: 0317ba7b0e93c0fae71657f1c9a45677cac27c469049b98f7bf16050c63cba93
+        size: 4857662
