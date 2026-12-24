@@ -1,0 +1,26 @@
+id: c-man-pages
+# jammy's manpages-dev 5.10: the C library's functions and the system calls
+# (`man 3 printf`, `man 2 open`). manpages-posix-dev isn't included: it's in
+# multiverse, not main.
+version: "5"
+os: ubuntu-22
+# Works on its own: dpkg keeps sections 2 and 3 (the minimal image leaves
+# every manual page out), and `man` is the real one. The workspace's
+# man_pages param restores the rest.
+steps:
+  - name: Install the C library's manual pages
+    run:
+      - |
+        if [ -f /etc/dpkg/dpkg.cfg.d/excludes ]; then
+          printf '%s\n' 'path-include=/usr/share/man/man2/*' 'path-include=/usr/share/man/man3/*' \
+            >> /etc/dpkg/dpkg.cfg.d/excludes
+        fi
+        apt-get update
+        # --reinstall: gcc may have brought manpages-dev already, without its pages.
+        apt-get install -y --no-install-recommends --reinstall man-db manpages-dev
+        rm -rf /var/lib/apt/lists/*
+        if [ "$(dpkg-divert --truename /usr/bin/man)" = /usr/bin/man.REAL ]; then
+          rm -f /usr/bin/man
+          dpkg-divert --quiet --local --rename --remove /usr/bin/man
+        fi
+        mandb -q
