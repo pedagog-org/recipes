@@ -13,8 +13,7 @@ environment:
           - ms-python.python
   toolchains:
     - python:3.11
-    - id: python
-      version: "3.12"
+    - id: python:3.12      # the map form, same as `python:3.12`
   steps:
     - name: Create a venv per interpreter
       run:
