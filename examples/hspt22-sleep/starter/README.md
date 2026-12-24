@@ -1,7 +1,7 @@
 # Catching Those Zs!
 
 A problem from the 36th Annual UCF High School Programming Tournament (2022). The
-statement is `sleep.pdf`.
+statement is `sleep.pdf`; it opens in a tab.
 
 Write one file, `sleep.c` or `sleep.cpp` (C and C++ only here), that reads standard
 input and writes standard output, and submit it. It is compiled with gcc 13 (C17 or

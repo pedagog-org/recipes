@@ -3,7 +3,8 @@
 "Catching Those Zs!" (`sleep`), from the 36th Annual University of Central Florida High School
 Programming Tournament (March 7, 2022), graded on the tournament's judge data.
 
-- `starter/`: what students get: the statement (`sleep.pdf`) and the sample.
+- `starter/`: what students get: the statement (`sleep.pdf`), the sample, and `.clangd`
+  (C17 and C++17 for the editor's clangd, as graded).
 - `solution/sleep.cpp`: the tournament's C++ solution, by Andy Phan, unchanged.
 - `tests/io/`: the sample (0 points) and the judge data (10 points, all or nothing, its
   input and output hidden), compared token by token, 2 s and 256 MB a run.
