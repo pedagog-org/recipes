@@ -1,7 +1,7 @@
 # Problematic Picasso
 
 A problem from the 36th Annual UCF High School Programming Tournament (2022). The
-statement is `picasso.pdf`.
+statement is `picasso.pdf`; it opens in a tab.
 
 Write one file, `picasso.c` or `picasso.cpp` (C and C++ only here), that reads standard
 input and writes standard output, and submit it. It is compiled with gcc 13 (C17 or
