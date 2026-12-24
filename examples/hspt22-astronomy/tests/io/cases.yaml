@@ -1,0 +1,8 @@
+# The sample is worth nothing, and students see what differs at once (it's in
+# the starter). The judge data is worth 10, all or nothing, and students don't
+# see its input or output. Answers are compared token by token.
+defaults: { compare: tokens, build: optimized, timeout: 3, memory_mb: 256 }
+tests:
+  - { name: Sample, id: sample, cases: sample, points: 0, visibility: { error: visible } }
+  - { name: Judge data, id: judge, cases: judge, points: 10, scoring: all,
+      visibility: { stdout: hidden, error: hidden } }
