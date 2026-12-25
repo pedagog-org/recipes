@@ -46,6 +46,17 @@ hooks:
         label: Downloads
         group: File transfer
         info: "whether students may download files from the workspace to their computer"
+      web_preview:
+        type: bool
+        default: false
+        runtime: true
+        label: Web preview
+        info: >-
+          whether students may open a web server they run in the workspace in
+          their browser (code-server's port proxy, /proxy/<port>/). While it's
+          on, any program can serve files out of the workspace and a second
+          VS Code can run there, so it bypasses Downloads and Terminal records:
+          leave it off for exams
       terminal:
         type: bool
         default: true
@@ -205,7 +216,7 @@ hooks:
             #!/bin/sh
             # Starts code-server (its arguments follow) with the session's
             # runtime params: PEDAGOG_PARAM_FILE_UPLOADS, _FILE_DOWNLOADS,
-            # _TERMINAL and _RECORD_TERMINALS, each true or false.
+            # _TERMINAL, _RECORD_TERMINALS and _WEB_PREVIEW, each true or false.
             set -eu
             check() {{
               case "$2" in
@@ -217,12 +228,17 @@ hooks:
             downloads="${PEDAGOG_PARAM_FILE_DOWNLOADS-}"
             terminal="${PEDAGOG_PARAM_TERMINAL-}"
             records="${PEDAGOG_PARAM_RECORD_TERMINALS-}"
+            preview="${PEDAGOG_PARAM_WEB_PREVIEW-}"
             check PEDAGOG_PARAM_FILE_UPLOADS "$uploads"
             check PEDAGOG_PARAM_FILE_DOWNLOADS "$downloads"
             check PEDAGOG_PARAM_TERMINAL "$terminal"
             check PEDAGOG_PARAM_RECORD_TERMINALS "$records"
+            check PEDAGOG_PARAM_WEB_PREVIEW "$preview"
             [ "$uploads" = true ] || set -- --disable-file-uploads "$@"
             [ "$downloads" = true ] || set -- --disable-file-downloads "$@"
+            # The port proxy would let any program serve files out, or a second
+            # code-server run without these limits.
+            [ "$preview" = true ] || set -- --disable-proxy "$@"
             # The terminal's shell, which checks PEDAGOG_PARAM_TERMINAL itself.
             export SHELL=/usr/local/bin/pedagog-shell
             exec code-server "$@"
@@ -251,6 +267,9 @@ hooks:
             exec /bin/bash "$@"
             TERMINAL
             chmod 755 /usr/local/bin/pedagog-start /usr/local/bin/pedagog-shell /usr/local/lib/pedagog-terminal/bash
+            # The pedagog command (submit, results, attempts, end, restore): mounted
+            # at /opt/pedagog/bin when a session starts, so the link resolves then.
+            ln -sf /opt/pedagog/bin/pedagog /usr/local/bin/pedagog
             echo /usr/local/bin/pedagog-shell >> /etc/shells
             usermod -s /usr/local/bin/pedagog-shell student
             # A bash started in a recorded terminal lists its commands too:
