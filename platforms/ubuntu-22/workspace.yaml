@@ -58,10 +58,12 @@ hooks:
           around the other limits: a file server (python3 -m http.server)
           lets the browser download any file, even with Downloads off; a page
           with an upload form takes files in, even from the internet, with
-          Uploads off; and a web terminal or second VS Code isn't recorded
-          by Terminal records (programs it starts are still sampled, but what
-          was typed isn't). It reaches only the student's own workspace,
-          signed in as them. Leave it off for exams
+          Uploads off; a program run from a notebook or the debug console
+          can serve a web terminal, a shell even with Terminal off; and a web
+          terminal or second VS Code isn't recorded by Terminal records
+          (programs it starts are still sampled, but what was typed isn't).
+          It reaches only the student's own workspace, signed in as them.
+          Leave it off for exams
       terminal:
         type: bool
         default: true
