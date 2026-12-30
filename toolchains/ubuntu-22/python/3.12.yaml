@@ -14,8 +14,8 @@ steps:
       - software-properties-common
   - name: Add deadsnakes PPA
     run:
-      - add-apt-repository -y ppa:deadsnakes/ppa
-      - apt-get update
+      # -n: the install below fetches the index (it'd stay in this layer).
+      - add-apt-repository -y -n ppa:deadsnakes/ppa
   - name: Install Python 3.12
     packages:
       - python3.12
