@@ -12,8 +12,7 @@ os: ubuntu-22
 requires: { python: ["3.11", "3.12"], pedagog-pytest: ["3"] }
 ingredients:
   - output: pedagog-c-cpp-bundle.tar.gz
-    # TODO before merging: the sha256 of the c-cpp-v1.0.0 release's bundle.
-    sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+    sha256: bccb07962ec29d32091fdbf23bf4a2a4419f70a661219a18eb2c16f4314b53df
     github:
       repo: pedagog-org/python-pytest
       asset: pedagog-c-cpp-1.0.0-bundle.tar.gz
