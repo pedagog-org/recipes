@@ -53,10 +53,15 @@ hooks:
         label: Web preview
         info: >-
           whether students may open a web server they run in the workspace in
-          their browser (code-server's port proxy, /proxy/<port>/). While it's
-          on, any program can serve files out of the workspace and a second
-          VS Code can run there, so it bypasses Downloads and Terminal records:
-          leave it off for exams
+          their browser (code-server's port proxy, /proxy/<port>/). A page
+          served that way runs outside code-server's controls, so it gets
+          around the other limits: a file server (python3 -m http.server)
+          lets the browser download any file, even with Downloads off; a page
+          with an upload form takes files in, even from the internet, with
+          Uploads off; and a web terminal or second VS Code isn't recorded
+          by Terminal records (programs it starts are still sampled, but what
+          was typed isn't). It reaches only the student's own workspace,
+          signed in as them. Leave it off for exams
       terminal:
         type: bool
         default: true
