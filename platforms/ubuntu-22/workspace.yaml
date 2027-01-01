@@ -308,6 +308,8 @@ hooks:
     - none
     - --disable-update-check
     - --disable-workspace-trust
+    # No "Deploy code-server for your team" card on the Welcome page.
+    - --disable-getting-started-override
     - --app-name
     - Pedagog
     - --app-icon
