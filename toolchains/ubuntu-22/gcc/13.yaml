@@ -28,3 +28,5 @@ addons:
   gdb: ["12"]
   valgrind: ["3"]
   c-man-pages: ["5"]
+  # The c-cpp test framework's helper (testing.framework: c-cpp:1).
+  pedagog-c-cpp: ["1"]

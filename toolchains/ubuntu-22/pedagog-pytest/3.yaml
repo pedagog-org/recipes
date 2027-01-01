@@ -14,6 +14,9 @@ os: ubuntu-22
 # (pytest:3 takes none yet); the bundle carries PyYAML for that.
 # Installed offline from the release's wheel bundle into a venv that still sees
 # the system site-packages, using the python3 its parent toolchain put on PATH.
+# Needs a python toolchain: it installs into a venv of that python, so a
+# toolchain that requires pedagog-pytest (pedagog-c-cpp) gets one too.
+requires: { python: ["3.11", "3.12"] }
 ingredients:
   - output: pedagog-pytest-bundle.tar.gz
     sha256: 2817e8d6286609f727aa056fc17e8e5a0358e908ec0895310b6e32ea53758a46
