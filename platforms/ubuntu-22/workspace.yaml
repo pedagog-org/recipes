@@ -313,6 +313,22 @@ hooks:
               <rect class="ink" x="25" y="38" width="9" height="14" rx="2"/>
             </svg>
             SVG
+      # VS Code's own mark (the Welcome tab's icon, the empty editor's
+      # watermark) is a file the workbench's CSS links to: Pedagog's replaces it.
+      - name: Put the Pedagog logo in the workbench
+        run:
+          - |
+            media=/usr/lib/code-server/lib/vscode/out/media
+            for f in code-icon letterpress-dark letterpress-light letterpress-hcDark letterpress-hcLight; do
+              [ -f "$media/$f.svg" ] || {{ echo "code-server has no $media/$f.svg to replace" >&2; exit 1; }}
+            done
+            cp /usr/share/pedagog/logo.svg "$media/code-icon.svg"
+            # The watermark: the logo's shape in VS Code's letterpress colours.
+            mark='<rect x="11" y="10" width="10" height="44" rx="3.5"/><rect x="25" y="10" width="28" height="10" rx="3.5"/><rect x="25" y="24" width="28" height="10" rx="3.5"/><rect x="25" y="38" width="9" height="14" rx="2"/>'
+            for variant in 'dark opacity=".3"' 'light opacity=".1"' 'hcDark fill="#3C3C3C"' 'hcLight fill="#D9D9D9"'; do
+              printf '<svg width="260" height="260" viewBox="0 0 64 64" %s xmlns="http://www.w3.org/2000/svg">%s</svg>\n' \
+                "${{variant#* }}" "$mark" > "$media/letterpress-${{variant%% *}}.svg"
+            done
   entrypoint:
     - /usr/local/bin/pedagog-start
     - --bind-addr
