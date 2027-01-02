@@ -193,6 +193,7 @@ hooks:
                 "TerminalAutomationProfileLinux": {{ "path": "/usr/local/lib/pedagog-terminal/bash" }}
               }}
             ' > /etc/vscode/policy.json
+      # workbench.startupEditor is none until pedagog-start sees a README.
       - name: Write machine settings
         run:
           - |
@@ -202,7 +203,7 @@ hooks:
             {{
               "extensions.autoUpdate": false,
               "extensions.autoCheckUpdates": false,
-              "workbench.startupEditor": "readme",
+              "workbench.startupEditor": "none",
               "workbench.secondarySideBar.defaultVisibility": "hidden",
               "workbench.tips.enabled": false,
               "workbench.welcomePage.walkthroughs.openOnInstall": false
@@ -246,6 +247,18 @@ hooks:
             # The port proxy would let any program serve files out, or a second
             # code-server run without these limits.
             [ "$preview" = true ] || set -- --disable-proxy "$@"
+            # The workspace's README opens at start (as VS Code finds one: a
+            # name starting readme, any case); with none, nothing does, where
+            # VS Code's readme would open the Welcome page.
+            folder=/home/student/workspace
+            settings=/home/student/.local/share/code-server/Machine/settings.json
+            editor=none
+            for f in "$folder"/[Rr][Ee][Aa][Dd][Mm][Ee]*; do
+              if [ -f "$f" ]; then editor=readme; break; fi
+            done
+            sed 's/"workbench.startupEditor": "[A-Za-z]*"/"workbench.startupEditor": "'"$editor"'"/' \
+              "$settings" > "$settings.new" && mv "$settings.new" "$settings" \
+              || {{ rm -f "$settings.new"; echo "pedagog-start: couldn't set workbench.startupEditor in $settings" >&2; }}
             # The terminal's shell, which checks PEDAGOG_PARAM_TERMINAL itself.
             export SHELL=/usr/local/bin/pedagog-shell
             exec code-server "$@"
@@ -300,6 +313,61 @@ hooks:
               <rect class="ink" x="25" y="38" width="9" height="14" rx="2"/>
             </svg>
             SVG
+      # VS Code's own mark (the Welcome tab's icon, the title bar's, the empty
+      # editor's watermark) is a file the workbench's CSS links to: Pedagog's
+      # replaces it. The icon follows VS Code's theme, not the OS's as the
+      # favicon does: rules added to workbench.css give light themes
+      # code-icon-light.svg.
+      - name: Put the Pedagog logo in the workbench
+        run:
+          - |
+            out=/usr/lib/code-server/lib/vscode/out
+            media=$out/media
+            css=$out/vs/code/browser/workbench/workbench.css
+            fail() {{ echo "code-server's workbench has changed: $1" >&2; exit 1; }}
+            for f in code-icon letterpress-dark letterpress-light letterpress-hcDark letterpress-hcLight; do
+              [ -f "$media/$f.svg" ] || fail "there's no $media/$f.svg to replace"
+            done
+            [ -f "$css" ] || fail "there's no $css"
+            # The logo's shapes (/usr/share/pedagog/logo.svg): ink, bar, bar, ink.
+            r1='x="11" y="10" width="10" height="44" rx="3.5"'
+            r2='x="25" y="10" width="28" height="10" rx="3.5"'
+            r3='x="25" y="24" width="28" height="10" rx="3.5"'
+            r4='x="25" y="38" width="9" height="14" rx="2"'
+            icon() {{
+              printf '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect fill="%s" %s/><rect fill="%s" %s/><rect fill="%s" %s/><rect fill="%s" %s/></svg>\n' \
+                "$1" "$r1" "$2" "$r2" "$2" "$r3" "$1" "$r4"
+            }}
+            icon '#e9ebef' '#a3b1ff' > "$media/code-icon.svg"
+            icon '#151920' '#2a3fb3' > "$media/code-icon-light.svg"
+            # The watermark: the logo's shape in VS Code's letterpress colours.
+            for variant in 'dark opacity=".3"' 'light opacity=".1"' 'hcDark fill="#3C3C3C"' 'hcLight fill="#D9D9D9"'; do
+              printf '<svg width="260" height="260" viewBox="0 0 64 64" %s xmlns="http://www.w3.org/2000/svg"><rect %s/><rect %s/><rect %s/><rect %s/></svg>\n' \
+                "${{variant#* }}" "$r1" "$r2" "$r3" "$r4" > "$media/letterpress-${{variant%% *}}.svg"
+            done
+            # Every rule in workbench.css that links code-icon.svg, as VS Code
+            # 1.151 writes it. The theme's class (vs, hc-light) is on the
+            # .monaco-workbench element, as is .file-icons-enabled.
+            links=$(grep -o 'media/code-icon\.svg' "$css" | wc -l | tr -d ' ')
+            [ "$links" = 6 ] || fail "$links rules link code-icon.svg, not the 6 this step gives a light-theme icon"
+            light=
+            while IFS= read -r rule; do
+              grep -qF -- "$rule{{" "$css" || fail "no rule $rule in $css"
+              case "$rule" in
+                '.monaco-workbench '*) rest=${{rule#.monaco-workbench}} ;;
+                .file-icons-enabled*) rest=$rule ;;
+                *) rest=" $rule" ;;
+              esac
+              light="$light,.monaco-workbench.vs$rest,.monaco-workbench.hc-light$rest"
+            done << 'RULES'
+            .monaco-workbench .part.titlebar>.titlebar-container>.titlebar-left>.window-appicon:not(.codicon)
+            .file-icons-enabled .show-file-icons .vscode_getting_started_page-name-file-icon.file-icon:before
+            .file-icons-enabled .show-file-icons .vs_code_editor_walkthrough\.md-name-file-icon.md-ext-file-icon.ext-file-icon.markdown-lang-file-icon.file-icon:before
+            .monaco-workbench .part.banner .icon-container.custom-icon
+            .update-tooltip .product-logo
+            .onboarding-a-signin-brand-icon
+            RULES
+            printf '\n%s{{background-image:url("../../../../media/code-icon-light.svg")}}\n' "${{light#,}}" >> "$css"
   entrypoint:
     - /usr/local/bin/pedagog-start
     - --bind-addr
@@ -308,6 +376,8 @@ hooks:
     - none
     - --disable-update-check
     - --disable-workspace-trust
+    # No "Deploy code-server for your team" card on the Welcome page.
+    - --disable-getting-started-override
     - --app-name
     - Pedagog
     - --app-icon
